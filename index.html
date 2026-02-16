@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon QR Contact - Gabby U</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 90%;
+        }
+
+        h1 { margin-bottom: 0.5rem; color: #2c3e50; }
+        p { margin-bottom: 1.5rem; color: #7f8c8d; }
+
+        #qrcode {
+            padding: 15px;
+            background: white;
+            display: inline-block;
+            border: 1px solid #eee;
+        }
+
+        .info {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Gabby U</h1>
+        <p>Scannez pour m'ajouter</p>
+        
+        <div id="qrcode"></div>
+
+        <div class="info">
+            <strong>📞 Tel:</strong> +243 99 72 27 819<br>
+            <strong>🔗 LinkedIn:</strong> Gabby Umba
+        </div>
+    </div>
+
+    <script>
+        // 1. Préparation des données au format vCard
+        // Note: On inclut les réseaux sociaux dans le champ "NOTE" pour qu'ils soient visibles
+        const vCardData = `BEGIN:VCARD
+VERSION:3.0
+FN:Gabby U
+TEL;TYPE=CELL,VOICE:+243997227819
+TEL;TYPE=WHATSAPP:+243997227819
+NOTE:LinkedIn: Gabby Umba | Facebook: Gabby Umba | Instagram: Gabby Umba
+END:VCARD`;
+
+        // 2. Génération du QR Code
+        new QRCode(document.getElementById("qrcode"), {
+            text: vCardData,
+            width: 250,
+            height: 250,
+            colorDark : "#000000",
+            colorLight : "#ffffff",
+            correctLevel : QRCode.CorrectLevel.H // Niveau élevé pour plus de sécurité
+        });
+    </script>
+</body>
+</html>
